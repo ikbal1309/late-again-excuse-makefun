@@ -7,3 +7,7 @@ if (EXCUSE.trim().length === 0 || EXCUSE.length > 140) {
 const OUT_DIR = "/output";
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(`${OUT_DIR}/entry.txt`, EXCUSE, "utf8");
+import { readFileSync } from "node:fs";
+if (!readFileSync(`${OUT_DIR}/entry.txt`).equals(Buffer.from(EXCUSE, "utf8"))) {
+  throw new Error("written entry.txt bytes differ from EXCUSE");
+}
